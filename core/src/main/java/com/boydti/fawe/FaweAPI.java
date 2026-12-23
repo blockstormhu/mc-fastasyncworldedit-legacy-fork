@@ -2,6 +2,7 @@ package com.boydti.fawe;
 
 import com.boydti.fawe.config.BBC;
 import com.boydti.fawe.config.Settings;
+import com.boydti.fawe.example.CarbonLightingEngine;
 import com.boydti.fawe.example.NMSMappedFaweQueue;
 import com.boydti.fawe.example.NMSRelighter;
 import com.boydti.fawe.object.FaweLocation;
@@ -459,6 +460,7 @@ public class FaweAPI {
      * - First removes all lighting, then relights
      * - Relights in parallel (if enabled) for best performance<br>
      * - Also resends chunks<br>
+     * - On Carbon the relighting goes on after this method returned<br>
      *
      * @param world
      * @param selection (assumes cuboid)
@@ -490,6 +492,11 @@ public class FaweAPI {
             }
             if (mode != FaweQueue.RelightMode.NONE) {
                 boolean sky = nmsQueue.hasSky();
+                if (CarbonLightingEngine.isAvailable()) {
+                    // Carbon's engine belongs to the main thread and gets a few chunks per tick until all are done
+                    relighter.fixLightingLater(sky);
+                    return count;
+                }
                 if (sky) {
                     relighter.fixSkyLighting();
                 }
