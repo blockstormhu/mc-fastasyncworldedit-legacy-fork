@@ -1,48 +1,70 @@
-<div align="center">
+<p align="center">
+  <picture><img src="https://raw.githubusercontent.com/blockstormhu/.github/main/profile/assets/hero.svg" width="100%" alt="BlockStorm"></picture>
+</p>
 
-# ⚡ FastAsyncWorldEdit Legacy
+<h1 align="center">FastAsyncWorldEdit Legacy</h1>
 
-**Fast, asynchronous WorldEdit for Paper 1.8.8 servers.**
+<p align="center">
+  Fast, asynchronous WorldEdit for Paper 1.8.8 servers.
+</p>
 
-[![Latest release](https://img.shields.io/github/v/release/BlockStormHU/mc-fastasyncworldedit-legacy-fork?label=release)](https://github.com/BlockStormHU/mc-fastasyncworldedit-legacy-fork/releases/latest)
-![Paper 1.8.8](https://img.shields.io/badge/Paper-1.8.8-0e7490)
-![Java 8+](https://img.shields.io/badge/Java-8%2B-orange?logo=openjdk&logoColor=white)
-![WorldEdit 6](https://img.shields.io/badge/requires-WorldEdit%206.1-dc2626)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+<p align="center">
+  <a href="https://openjdk.org/"><img src="https://raw.githubusercontent.com/blockstormhu/.github/main/profile/assets/badges/java.svg" height="24" alt="Java"></a>
+  <a href="https://papermc.io/software/paper"><img src="https://raw.githubusercontent.com/blockstormhu/.github/main/profile/assets/badges/paper.svg" height="24" alt="Paper"></a>
+  <a href="https://gradle.org/"><img src="https://raw.githubusercontent.com/blockstormhu/.github/main/profile/assets/badges/gradle.svg" height="24" alt="Gradle"></a>
+</p>
+
+FastAsyncWorldEdit (FAWE) sits on top of WorldEdit 6 and runs edits off the main thread, so large `//set`, `//paste` and
+brush operations don't freeze the server. It is for server admins and builders. This is the legacy codebase, not the
+modern FAWE, and it does not support newer Minecraft versions.
 
 > BlockStorm's fork of [RefineDevelopment/FastAsyncWorldEdit-Legacy](https://github.com/RefineDevelopment/FastAsyncWorldEdit-Legacy).
 
-</div>
+## Features
 
----
+| Feature | What it does |
+| --- | --- |
+| Asynchronous editing | Chunk-based block placement for WorldEdit commands |
+| History and clipboard | Stored on disk, with `//frb` rollback and an inspect tool |
+| Limits | Per-group limits (`fawe.limit.<group>`) and a memory guard that cancels oversized edits |
+| Region restrictions | Optional, for WorldGuard, PlotSquared, PlotMe, Residence, GriefPrevention and ASkyBlock |
+| Lighting | Lighting fixes, including a hook for the Carbon lighting engine |
+| Tick limiter | For falling blocks, physics and item spawns |
 
-FastAsyncWorldEdit (FAWE) is a plugin that sits on top of WorldEdit 6 and runs edits off the main thread, so large
-`//set`, `//paste` and brush operations don't freeze the server. This is the legacy codebase, kept for Paper 1.8.8
-servers. It is not the modern FAWE and does not support newer Minecraft versions.
+## What this fork changes
 
-This fork has no code changes. BlockStorm keeps it to build and publish ready-to-use jars through GitHub Actions.
+This fork modifies the original project (first on 2026-11-15, last on 2026-12-23). The changes are on `master`:
 
-## ✨ At a glance
+- **Removed code:** the unused schematic sync and statistics network code (`SchemSync`, `Metrics`).
+- **Bug fix:** `//fixlighting` relights every chunk on Carbon.
+- **Build:** releases are started by hand, pull requests are built, actions are pinned and updated by Dependabot.
 
-- ⚡ Asynchronous, chunk-based block placement for WorldEdit commands
-- 💾 Undo history and clipboard stored on disk, with `//frb` rollback and an inspect tool
-- 🚦 Per-group limits (`fawe.limit.<group>`) and a memory guard that cancels oversized edits
-- 🛡️ Optional region restrictions for WorldGuard, PlotSquared, PlotMe, Residence, GriefPrevention and ASkyBlock
-- 💡 Lighting fixes, including a hook for the Carbon lighting engine
-- 🧹 A tick limiter for falling blocks, physics and item spawns
+[The full difference from upstream](https://github.com/RefineDevelopment/FastAsyncWorldEdit-Legacy/compare/master...blockstormhu:mc-fastasyncworldedit-legacy-fork:master).
 
-## 📖 Documentation
+## Requirements
 
-Everything else is in the [wiki](https://github.com/BlockStormHU/mc-fastasyncworldedit-legacy-fork/wiki):
+| What | Notes |
+| --- | --- |
+| Server | Paper 1.8.8 |
+| Java | 8 or newer |
+| WorldEdit | 6.1.x |
 
-- [Installation](https://github.com/BlockStormHU/mc-fastasyncworldedit-legacy-fork/wiki/Installation)
-- [Commands and Permissions](https://github.com/BlockStormHU/mc-fastasyncworldedit-legacy-fork/wiki/Commands-and-Permissions)
-- [Configuration](https://github.com/BlockStormHU/mc-fastasyncworldedit-legacy-fork/wiki/Configuration)
-- [Region Restrictions](https://github.com/BlockStormHU/mc-fastasyncworldedit-legacy-fork/wiki/Region-Restrictions)
-- [Original README](https://github.com/BlockStormHU/mc-fastasyncworldedit-legacy-fork/wiki/Original-README)
+## Documentation
 
----
+| Page | What is in it |
+| --- | --- |
+| [Wiki](https://github.com/blockstormhu/mc-fastasyncworldedit-legacy-fork/wiki) | Start page |
+| [Installation](https://github.com/blockstormhu/mc-fastasyncworldedit-legacy-fork/wiki/Installation) | Requirements, download and building |
+| [Commands and Permissions](https://github.com/blockstormhu/mc-fastasyncworldedit-legacy-fork/wiki/Commands-and-Permissions) | FAWE commands and permissions |
+| [Configuration](https://github.com/blockstormhu/mc-fastasyncworldedit-legacy-fork/wiki/Configuration) | `config.yml`, limits and languages |
+| [Region Restrictions](https://github.com/blockstormhu/mc-fastasyncworldedit-legacy-fork/wiki/Region-Restrictions) | Limiting edits to own regions |
+| [Original README](https://github.com/blockstormhu/mc-fastasyncworldedit-legacy-fork/wiki/Original-README) | Upstream's README, unchanged |
+| [Releases](https://github.com/blockstormhu/mc-fastasyncworldedit-legacy-fork/releases) | Built jars of this fork |
+| [AGENTS.md](AGENTS.md) | Branch, build and rules for working on the fork |
 
-<div align="center">
-<sub>FastAsyncWorldEdit was created by <b>Jesse Boyd</b> (Empire92) and the FAWE contributors · Legacy 1.8 work by <a href="https://github.com/RefineDevelopment">RefineDevelopment</a> and earlier forks · Maintained by <b>BlockStorm</b> · Licensed under the <a href="LICENSE">GNU GPL v3.0</a></sub>
-</div>
+## License
+
+GNU GPL v3.0, see [LICENSE](LICENSE).
+
+<sub>FastAsyncWorldEdit was created by Jesse Boyd (Empire92) and the FAWE contributors. Legacy 1.8 work by
+[RefineDevelopment](https://github.com/RefineDevelopment) and earlier forks. Maintained in this fork by BlockStorm.</sub>
