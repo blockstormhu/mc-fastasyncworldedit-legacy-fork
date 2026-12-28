@@ -34,6 +34,11 @@ plugins {
 }
 
 fun RepositoryHandler.faweRepositories() {
+    // the small jar downloads zstd-jni from Maven Central, so its checksum must be of the file there
+    exclusiveContent {
+        forRepository { mavenCentral() }
+        filter { includeGroup("com.github.luben") }
+    }
     mavenCentral()
     maven(url = "https://repo.destroystokyo.com/repository/maven-public//")
     maven(url = "https://ci.athion.net/plugin/repository/tools/")

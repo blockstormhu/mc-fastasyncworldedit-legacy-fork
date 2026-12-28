@@ -1,6 +1,8 @@
 package com.boydti.fawe.bukkit;
 
 import com.boydti.fawe.Fawe;
+import com.boydti.fawe.libraries.LibraryException;
+import com.boydti.fawe.libraries.LibraryLoader;
 import com.boydti.fawe.util.Jars;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -15,6 +17,8 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class BukkitMain extends JavaPlugin {
+
+    private boolean started;
 
     static {
         {   // Disable AWE as otherwise both fail to load
@@ -55,6 +59,15 @@ public class BukkitMain extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        // The small jar downloads its libraries at the first start; for the bundled one this does nothing
+        try {
+            LibraryLoader.load(getName(), getDataFolder().toPath(), LibraryLoader.bukkit(getClass().getClassLoader()), getLogger()::info);
+        } catch (LibraryException e) {
+            getLogger().severe(e.getMessage());
+            getLogger().severe("The commands of WorldEdit do not work either until this is fixed, because FastAsyncWorldEdit replaces parts of it. The -bundled jar needs no download.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         Plugin toLoad = null;
         if (Bukkit.getPluginManager().getPlugin("WorldEdit") == null) {
             try {
@@ -74,6 +87,7 @@ public class BukkitMain extends JavaPlugin {
             }
         }
         FaweBukkit imp = new FaweBukkit(this);
+        started = true;
         if (toLoad != null) {
             Bukkit.getPluginManager().enablePlugin(toLoad);
         }
@@ -81,6 +95,6 @@ public class BukkitMain extends JavaPlugin {
 
     @Override
     public void onDisable() {
-        Fawe.get().onDisable();
+        if (started) Fawe.get().onDisable();
     }
 }

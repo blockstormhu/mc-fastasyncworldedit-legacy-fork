@@ -1,3 +1,3 @@
 rootProject.name = "FastAsyncWorldEdit"
 
-include(":core", ":bukkit")
+include(":core", ":bukkit", ":library-loader")
