@@ -35,7 +35,7 @@ jobs:
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
 
       - name: Build plugin
-        run: ./gradlew --no-daemon build
+        run: ./gradlew --no-daemon build :bukkit:downloadLibraries
 
       - name: Upload build artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -86,6 +86,9 @@ jobs:
             echo "- Branch: ${GITHUB_REF_NAME}"
             echo "- Commit: [${short_sha}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA})"
             echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            echo "The jar without -bundled is the normal one: at its first start it downloads zstd-jni from Maven Central (repo1.maven.org)."
+            echo "The -bundled jar has it inside, for servers that cannot reach it."
             echo
             echo "Artifacts:"
             for artifact in "${artifacts[@]}"; do
